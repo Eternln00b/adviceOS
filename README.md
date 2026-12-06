@@ -5,7 +5,7 @@
 <h1 align="center">Advice OS</h1>
 
 <p align="center">
-  A bare metal Sega 8 and 16-bit emulator for the Raspberry Pi.<br>
+  A bare metal Sega 8 and 16-bit OS emulator for the Raspberry Pi.<br>
   No Linux underneath: the Pi boots straight into your games.
 </p>
 
