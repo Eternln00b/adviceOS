@@ -1,0 +1,26 @@
+diff --git a/pico/pico_int.h b/pico/pico_int.h
+index b56473e4..9abffedb 100644
+--- a/pico/pico_int.h
++++ b/pico/pico_int.h
+@@ -1184,10 +1184,20 @@ void REGPARM(3) sh2_peripheral_write32(u32 a, u32 d, SH2 *sh2);
+ #define PicoReset32x()
+ #define PicoFrame32x()
+ #define PicoUnload32x()
+-#define Pico32xStateLoaded()
++#define Pico32xStateLoaded(...)
+ #define FinalizeLine32xRGB555 NULL
+ #define p32x_pwm_update(...)
+ #define p32x_timers_recalc()
++#define P32X_EVENT_COUNT 1
++extern unsigned int p32x_event_times[1];
++#define Pico32xStartup()
++#define Pico32xShutdown()
++#define Pico32xPrepare()
++#define p32x_sync_sh2s(...)
++#define PicoScan32xBegin PicoScanBegin
++#define PicoScan32xEnd PicoScanEnd
++#define PicoDrawSetOutFormat32x(...)
++#define PicoDrawSetOutBuf32X(...)
+ #endif
+ 
+ /* avoid dependency on newer glibc */

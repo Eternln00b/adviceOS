@@ -1,0 +1,30 @@
+diff --git a/posix.h b/posix.h
+index 8351def..77e231d 100644
+--- a/posix.h
++++ b/posix.h
+@@ -2,7 +2,7 @@
+ #define LIBPICOFE_POSIX_H
+ 
+ /* define POSIX stuff: dirent, scandir, getcwd, mkdir */
+-#if defined(__FreeBSD__) || defined(__MACH__) || defined(__linux__) || defined(__MINGW32__) || defined(__PSP__) || defined(__PS2__)
++#if defined(__FreeBSD__) || defined(__MACH__) || defined(__linux__) || defined(__MINGW32__) || defined(__PSP__) || defined(__PS2__) || defined(__circle__)
+ 
+ #include <dirent.h>
+ #include <unistd.h>
+@@ -20,6 +20,16 @@
+ #define readlink(p,d,s)		-1
+ #endif
+ 
++#ifdef __circle__
++/* circle-newlib: struct dirent has no d_type, d_ino is always 0.
++   0 = DT_UNKNOWN: libpicofe then resolves the type with stat(). */
++#define d_type d_ino
++#define DT_UNKNOWN 0
++#define DT_DIR 4
++#define DT_REG 8
++#define DT_LNK 10
++#endif
++
+ #else
+ 
+ #error "must provide posix"

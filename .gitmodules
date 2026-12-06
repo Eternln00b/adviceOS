@@ -1,0 +1,7 @@
+[submodule "circle-stdlib"]
+	path = circle-stdlib
+	url = https://github.com/smuehlst/circle-stdlib.git
+[submodule "picodrive"]
+	path = picodrive
+	url = https://github.com/irixxxx/picodrive.git
+	ignore = dirty

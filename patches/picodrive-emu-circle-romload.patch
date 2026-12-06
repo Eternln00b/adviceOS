@@ -1,0 +1,39 @@
+diff --git a/platform/common/emu.c b/platform/common/emu.c
+index f219bcb0..4b555771 100644
+--- a/platform/common/emu.c
++++ b/platform/common/emu.c
+@@ -23,6 +23,9 @@
+ #include "../libpicofe/readpng.h"
+ #include "../libpicofe/plat.h"
+ #include "emu.h"
++#ifdef __circle__
++int plat_circle_read_rom(const char *path, unsigned char **buf, unsigned int *size);
++#endif
+ #include "keyboard.h"
+ #include "input_pico.h"
+ #include "menu_pico.h"
+@@ -485,8 +488,24 @@ int emu_reload_rom(const char *rom_fname_in)
+ 
+ 	emu_make_path(carthw_path, "carthw.cfg", sizeof(carthw_path));
+ 
++#ifdef __circle__
++	/* Circle : cartouche lue directement avec FatFs dans un tampon (comme mega-pi),
++	   sans passer par fopen/fread. Repli sur le chemin normal sinon (zip, CD...). */
++	{
++		unsigned char *rom_buf = NULL;
++		unsigned int rom_buf_size = 0;
++		if (plat_circle_read_rom(rom_fname, &rom_buf, &rom_buf_size) == 0) {
++			media_type = PicoLoadMedia(rom_fname, rom_buf, rom_buf_size, carthw_path,
++					find_bios, find_msu, do_region_override);
++			free(rom_buf);
++		} else
++			media_type = PicoLoadMedia(rom_fname, NULL, 0, carthw_path,
++					find_bios, find_msu, do_region_override);
++	}
++#else
+ 	media_type = PicoLoadMedia(rom_fname, NULL, 0, carthw_path,
+ 			find_bios, find_msu, do_region_override);
++#endif
+ 
+ 	switch (media_type) {
+ 	case PM_BAD_DETECT:

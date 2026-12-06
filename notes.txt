@@ -1,0 +1,7 @@
+cd ~/projects/AdviceOS/OS/circle-stdlib
+make mrproper
+./configure -r 3 --kernel-max-size 16
+make
+cd ../src
+make clean-all
+make -j$(nproc)

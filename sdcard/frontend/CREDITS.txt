@@ -1,0 +1,24 @@
+Fichiers du frontend (à copier tels quels à la racine de la carte SD : /frontend/)
+
+icons/*.png
+  Thème "Systematic" de l'interface XMB de RetroArch (dépôt
+  libretro/retroarch-assets), renommés. Licence Creative Commons Attribution
+  4.0 International (CC-BY 4.0), texte complet dans icons/LICENSE-CC-BY-4.0.txt.
+  Auteurs : libretro et contributeurs de retroarch-assets.
+  Modifiées pour ce projet : settings.png (lettre "A" du logo Advice OS,
+  dessinée sur l'hexagone du thème) et shutdown.png (disque rouge et symbole
+  redessinés).
+
+font.ttf
+  Police "M+ 1p" (M+ FONTS Project), reprise du thème XMB de RetroArch.
+  Licence M+ FONTS : utilisation, copie et distribution libres, avec ou sans
+  modification, commerciale ou non ; fournie "en l'état", sans garantie.
+
+background.png
+  Fond d'écran original fait pour ce projet.
+
+splash.png
+  Écran de démarrage "Advice OS" (image fournie, fentes d'aération retirées).
+
+Pour personnaliser : remplacer un fichier par un autre PNG du même nom
+(icônes carrées 256x256 sur fond transparent ; fond en 16:9 de préférence).
