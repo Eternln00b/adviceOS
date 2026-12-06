@@ -72,8 +72,7 @@ the wrong moment. Each job has its own place:
 | ![Controls](docs/picodrive-controls.jpg) | |
 | Controls | |
 
-*The games in these screenshots are fictional, made up for this page. The
-screenshots come from a PC test bench that runs the same front end code.*
+*The games in these screenshots are fictional, made up for this page. 
 
 ## Contents
 
